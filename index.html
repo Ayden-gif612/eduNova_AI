@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="EduNova AI - Zamonaviy, interaktiv sun'iy intellekt o'quv platformasi. AI asoslarini o'rganing, quiz yeching va sertifikat oling!">
+    <meta name="theme-color" content="#6366f1">
+    <meta property="og:title" content="EduNova AI | Zamonaviy AI Ta'lim Platformasi">
+    <meta property="og:description" content="Interaktiv darslar, mastery quizlar va raqamli sertifikat bilan AI asoslarini o'rganing.">
+    <title>EduNova AI | Zamonaviy AI Ta'lim Platformasi</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+<!-- Loading Screen -->
+<div id="loader" class="loader-screen">
+    <div class="loader-content">
+        <div class="loader-spinner"></div>
+        <p>EduNova AI yüklanmoqda...</p>
+    </div>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo" title="EduNova AI">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EduNova</span>
+        </div>
+        
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        
+        <div class="nav-menu" id="navMenu">
+            <a href="#home" class="nav-link" data-i18n="nav_home">Bosh sahifa</a>
+            <a href="#lessons" class="nav-link" data-i18n="nav_lessons">Darslar</a>
+            <a href="#interactive" class="nav-link" data-i18n="nav_interactive">Interaktiv</a>
+            <a href="#quiz" class="nav-link" data-i18n="nav_quiz">Quiz</a>
+            <a href="#dashboard" class="nav-link" data-i18n="nav_dashboard">Dashboard</a>
+            <a href="#about" class="nav-link" data-i18n="nav_about">Haqida</a>
+        </div>
+        
+        <div class="nav-right">
+            <div class="lang-switcher">
+                <button class="lang-btn" data-lang="uz" title="Oʻzbekcha">🇺🇿 UZ</button>
+                <button class="lang-btn" data-lang="ru" title="Русский">🇷🇺 RU</button>
+                <button class="lang-btn" data-lang="en" title="English">🇬🇧 EN</button>
+            </div>
+            <button id="darkModeToggle" class="dark-toggle" title="Tungi rejim">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<main class="main-content">
+    <!-- Hero Section -->
+    <section id="home" class="hero-section scroll-reveal">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge animate-fade-in">
+                    <i class="fas fa-rocket"></i>
+                    <span data-i18n="hero_badge">Zamonaviy Ta'lim</span>
+                </div>
+                <h1 class="hero-title animate-slide-down" data-i18n="hero_title">
+                    Sun'iy Intellekt Dunyosiga Xush Kelibsiz
+                </h1>
+                <p class="hero-subtitle animate-slide-up" data-i18n="hero_subtitle">
+                    Interaktiv darslar, mastery quizlar va raqamli sertifikat bilan AI asoslarini o'rganing. Kelajakni o'zingiz qo'ling!
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-lg animate-bounce" id="startBtn" data-i18n="start_btn">
+                        <i class="fas fa-play"></i> Boshlash
+                    </button>
+                    <button class="btn btn-secondary btn-lg" id="learnMoreBtn" data-i18n="learn_more">
+                        <i class="fas fa-info-circle"></i> Batafsil
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h4>5000+</h4>
+                        <p data-i18n="stat_students">O'quvchilar</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>15+</h4>
+                        <p data-i18n="stat_lessons">Darslar</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>50+</h4>
+                        <p data-i18n="stat_quizzes">Quizlar</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="ai-bot animate-float">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="floating-shapes">
+                    <div class="shape shape-1"></div>
+                    <div class="shape shape-2"></div>
+                    <div class="shape shape-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title" data-i18n="features_title">
+                <i class="fas fa-star"></i> Asosiy Xususiyatlar
+            </h2>
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon primary">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 data-i18n="feature1_title">Strukturalangan Darslar</h3>
+                    <p data-i18n="feature1_desc">Beginner dan Expert darajasigacha AI haqida to'liq kurs</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon accent">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 data-i18n="feature2_title">Interaktiv Sinov</h3>
+                    <p data-i18n="feature2_desc">Real-time feedback bilan dinamik quizlar</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon secondary">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-i18n="feature3_title">Progres Analytics</h3>
+                    <p data-i18n="feature3_desc">Batafsil statistika va o'rganish trend-lari</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon success">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3 data-i18n="feature4_title">Raqamli Sertifikat</h3>
+                    <p data-i18n="feature4_desc">Yutuqlaringizni tasdiqlaydigan professional sertifikat</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon info">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 data-i18n="feature5_title">Ko'p Tillik</h3>
+                    <p data-i18n="feature5_desc">O'zbek, Rus, Ingliz tillarida to'liq qo'llab-quvvatlash</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon warning">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 data-i18n="feature6_title">Mobil Optimized</h3>
+                    <p data-i18n="feature6_desc">Har qanday qurilmada mükammali ishlaydi</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lessons Section -->
+    <section id="lessons" class="lessons-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title" data-i18n="lessons_title">
+                <i class="fas fa-graduation-cap"></i> Zamonaviy Darslar
+            </h2>
+            <div class="lessons-grid">
+                <div class="lesson-card glass-card">
+                    <div class="lesson-header">
+                        <span class="lesson-badge beginner" data-i18n="level_beginner">Beginner</span>
+                        <span class="lesson-duration">15 min</span>
+                    </div>
+                    <h3 data-i18n="lesson1_title">Sun'iy Intellekt Nima?</h3>
+                    <p data-i18n="lesson1_desc">AI tushunchasi, tarixiy rivojlanishi va bugungi ahamiyatini o'rganing.</p>
+                    <div class="lesson-content">
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>AI ta'rifi va asosiy kontseptsiyalari</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Tarixiy rivojlanish va eng'g kashfiyotlar</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Real hayotda qo'llanilishi</span></div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" data-i18n="start_lesson"><i class="fas fa-arrow-right"></i> Boshlash</button>
+                </div>
+
+                <div class="lesson-card glass-card">
+                    <div class="lesson-header">
+                        <span class="lesson-badge intermediate" data-i18n="level_intermediate">Intermediate</span>
+                        <span class="lesson-duration">25 min</span>
+                    </div>
+                    <h3 data-i18n="lesson2_title">Machine Learning Asoslari</h3>
+                    <p data-i18n="lesson2_desc">Mashinalar qanday ma'lumotlardan o'rganadi? ML algoritmlarini tushuntirish.</p>
+                    <div class="lesson-content">
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Supervised va Unsupervised Learning</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Regression va Classification</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Neural Networks kirish</span></div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" data-i18n="start_lesson"><i class="fas fa-arrow-right"></i> Boshlash</button>
+                </div>
+
+                <div class="lesson-card glass-card">
+                    <div class="lesson-header">
+                        <span class="lesson-badge intermediate" data-i18n="level_intermediate">Intermediate</span>
+                        <span class="lesson-duration">20 min</span>
+                    </div>
+                    <h3 data-i18n="lesson3_title">Deep Learning & Neural Networks</h3>
+                    <p data-i18n="lesson3_desc">Chuqur o'rganish va neyron tarmoqlarining qoida-kanunlari.</p>
+                    <div class="lesson-content">
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>CNN - Computer Vision</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>RNN - Ketma-ketlik ma'lumoti</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Transformer Modellari</span></div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" data-i18n="start_lesson"><i class="fas fa-arrow-right"></i> Boshlash</button>
+                </div>
+
+                <div class="lesson-card glass-card">
+                    <div class="lesson-header">
+                        <span class="lesson-badge advanced" data-i18n="level_advanced">Advanced</span>
+                        <span class="lesson-duration">30 min</span>
+                    </div>
+                    <h3 data-i18n="lesson4_title">Natural Language Processing</h3>
+                    <p data-i18n="lesson4_desc">Kompyuterlar qanday insan tilini tushunadi va qayta ishlaydi?</p>
+                    <div class="lesson-content">
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Tokenization va Embedding</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Language Models va BERT</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Sentiment Analysis</span></div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" data-i18n="start_lesson"><i class="fas fa-arrow-right"></i> Boshlash</button>
+                </div>
+
+                <div class="lesson-card glass-card">
+                    <div class="lesson-header">
+                        <span class="lesson-badge advanced" data-i18n="level_advanced">Advanced</span>
+                        <span class="lesson-duration">35 min</span>
+                    </div>
+                    <h3 data-i18n="lesson5_title">Computer Vision & Image Processing</h3>
+                    <p data-i18n="lesson5_desc">AI qanday rasmlarni taniydi va tahlil qiladi?</p>
+                    <div class="lesson-content">
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Image Classification va Detection</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Object Detection - YOLO</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Face Recognition Technology</span></div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" data-i18n="start_lesson"><i class="fas fa-arrow-right"></i> Boshlash</button>
+                </div>
+
+                <div class="lesson-card glass-card">
+                    <div class="lesson-header">
+                        <span class="lesson-badge expert" data-i18n="level_expert">Expert</span>
+                        <span class="lesson-duration">40 min</span>
+                    </div>
+                    <h3 data-i18n="lesson6_title">AI Etika va Kelajak</h3>
+                    <p data-i18n="lesson6_desc">AI ning ijtimoiy ta'siri, etika va kelajagi haqida.</p>
+                    <div class="lesson-content">
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Bias va Fairness</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>Privacy va Security</span></div>
+                        <div class="content-point"><i class="fas fa-check-circle"></i><span>AGI - Umumiy Intellekt</span></div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" data-i18n="start_lesson"><i class="fas fa-arrow-right"></i> Boshlash</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section -->
+    <section id="interactive" class="interactive-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title" data-i18n="interactive_title"><i class="fas fa-gamepad2"></i> Interaktiv Mashq</h2>
+            <div class="interactive-grid">
+                <div class="interactive-card glass-card">
+                    <h3 data-i18n="interactive1_title">🎯 AI Decision Tree</h3>
+                    <p data-i18n="interactive1_desc">AI ning qarorlarini grafik ko'rinishida tushunish</p>
+                    <div id="decisionTree" class="interactive-content"></div>
+                </div>
+                <div class="interactive-card glass-card">
+                    <h3 data-i18n="interactive2_title">🧠 Neyron Tarmoq</h3>
+                    <p data-i18n="interactive2_desc">Neyron tarmoqning ishlashini animatsiya bilan ko'ring</p>
+                    <div id="neuralNet" class="neural-network-viz"></div>
+                </div>
+                <div class="interactive-card glass-card">
+                    <h3 data-i18n="interactive3_title">📊 Ma'lumot Transformatsiyasi</h3>
+                    <p data-i18n="interactive3_desc">Raw ma'lumotlar qanday qayta ishlanadi?</p>
+                    <div id="dataTransform" class="data-flow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="quiz-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title" data-i18n="quiz_title"><i class="fas fa-pen-fancy"></i> Bilimingizni Sinab Ko'ring</h2>
+            <div class="quiz-container glass-card">
+                <div id="quizContent">
+                    <div class="quiz-header">
+                        <h3 id="quizQuestion"></h3>
+                        <div class="quiz-progress">
+                            <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+                            <span id="quizCounter"></span>
+                        </div>
+                    </div>
+                    <div id="quizOptions" class="quiz-options"></div>
+                    <div id="quizFeedback" class="quiz-feedback"></div>
+                    <button id="nextQuizBtn" class="btn btn-primary" style="display:none;" data-i18n="next_question"><i class="fas fa-arrow-right"></i> Keyingisi</button>
+                </div>
+                <div id="quizResults" class="quiz-results" style="display:none;">
+                    <div class="results-header">
+                        <h3 id="resultTitle"></h3>
+                        <p id="resultMessage"></p>
+                    </div>
+                    <div class="score-circle"><div class="circle-content"><span id="scorePercent">0</span><span>%</span></div></div>
+                    <div id="resultDetails" class="result-details"></div>
+                    <button class="btn btn-primary" id="retakeQuizBtn" data-i18n="retake_quiz"><i class="fas fa-redo"></i> Qayta Sinamoq</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title" data-i18n="dashboard_title"><i class="fas fa-chart-line"></i> Shaxsiy Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="stat-card glass-card">
+                    <div class="stat-icon primary"><i class="fas fa-fire"></i></div>
+                    <div class="stat-content"><p data-i18n="total_xp">Jami XP</p><h3 id="totalXP">0</h3></div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon success"><i class="fas fa-graduation-cap"></i></div>
+                    <div class="stat-content"><p data-i18n="level">Level</p><h3 id="userLevel">1</h3></div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon accent"><i class="fas fa-check-double"></i></div>
+                    <div class="stat-content"><p data-i18n="quizzes_completed">Quiz Tugallandi</p><h3 id="quizzesCompleted">0</h3></div>
+                </div>
+                <div class="stat-card glass-card">
+                    <div class="stat-icon info"><i class="fas fa-bookmark"></i></div>
+                    <div class="stat-content"><p data-i18n="lessons_completed">Darslar Tugallandi</p><h3 id="lessonsCompleted">0</h3></div>
+                </div>
+                <div class="chart-card glass-card">
+                    <h3 data-i18n="progress_chart">📈 O'rganish Progres</h3>
+                    <canvas id="progressChart"></canvas>
+                </div>
+                <div class="achievements-card glass-card">
+                    <h3 data-i18n="achievements">🏅 Erishimlar</h3>
+                    <div id="achievementsList" class="achievements-list"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section scroll-reveal">
+        <div class="container">
+            <h2 class="section-title" data-i18n="about_title"><i class="fas fa-info-circle"></i> Haqida</h2>
+            <div class="about-content">
+                <div class="about-text glass-card">
+                    <h3 data-i18n="about_mission">Bizning Missiya</h3>
+                    <p data-i18n="about_mission_text">EduNova AI - bu yoshlarga va kattalarni sun'iy intellekt dunyo siri bilan tanishtiradigan zamonaviy ta'lim platformasi. Biz kelajakni tashkil qilayotgan AI texnologiyasi haqida bilim bermoqchimiz.</p>
+                </div>
+                <div class="about-stats glass-card">
+                    <h3 data-i18n="about_stats">Statistika</h3>
+                    <div class="about-stats-grid">
+                        <div class="about-stat"><h4>5000+</h4><p data-i18n="about_users">Faol foydalanuvchilar</p></div>
+                        <div class="about-stat"><h4>50000+</h4><p data-i18n="about_completions">Quiz tugallangan</p></div>
+                        <div class="about-stat"><h4>95%</h4><p data-i18n="about_satisfaction">Qoniqish darajasi</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section scroll-reveal">
+        <div class="container">
+            <div class="cta-content glass-card">
+                <h2 data-i18n="cta_title">AI Kelajagiga Tayyor Bormi?</h2>
+                <p data-i18n="cta_desc">Bugun o'rganishni boshlang va foydalanuvchi sertifikat oling!</p>
+                <button class="btn btn-primary btn-lg" data-i18n="cta_button"><i class="fas fa-rocket"></i> Hozir Boshlash</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>EduNova AI</h4>
+                <p data-i18n="footer_desc">Zamonaviy AI ta'lim platformasi</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer_quick_links">Tez havolalar</h4>
+                <ul>
+                    <li><a href="#home" data-i18n="nav_home">Bosh sahifa</a></li>
+                    <li><a href="#lessons" data-i18n="nav_lessons">Darslar</a></li>
+                    <li><a href="#quiz" data-i18n="nav_quiz">Quiz</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer_follow">Bizni Kuzatib Turing</h4>
+                <div class="social-links">
+                    <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer_copyright">© 2024 EduNova AI. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
